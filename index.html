@@ -1,0 +1,28 @@
+<div id="debug-info" style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background: rgba(0,0,0,0.85);
+  color: #00ffcc;
+  font-family: monospace;
+  font-size: 14px;
+  padding: 8px 12px;
+  z-index: 99999;
+">
+</div>
+
+<script>
+function updateDebugInfo() {
+  const dpr = window.devicePixelRatio || 1;
+  const info = `
+Resolución pantalla: ${screen.width} x ${screen.height}<br>
+Viewport: ${window.innerWidth} x ${window.innerHeight}<br>
+DevicePixelRatio: ${dpr}<br>
+Zoom estimado: ${(window.outerWidth / window.innerWidth).toFixed(2)}
+`;
+  document.getElementById('debug-info').innerHTML = info;
+}
+
+window.addEventListener('resize', updateDebugInfo);
+updateDebugInfo();
+</script>
